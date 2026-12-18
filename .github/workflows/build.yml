@@ -23,7 +23,7 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Generate Android App Project
+      - name: Generate Premium KTM Android App
         run: |
           mkdir -p app/src/main/java/com/kabirajitantramantra/app
           mkdir -p app/src/main/res/layout
@@ -78,8 +78,8 @@ jobs:
                   applicationId = "com.kabirajitantramantra.app"
                   minSdk = 24
                   targetSdk = 34
-                  versionCode = 1
-                  versionName = "1.0"
+                  versionCode = 3
+                  versionName = "1.2"
               }
 
               buildTypes {
@@ -110,6 +110,9 @@ jobs:
 
               <uses-permission android:name="android.permission.INTERNET" />
               <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+              <uses-permission
+                  android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+                  android:maxSdkVersion="28" />
 
               <queries>
                   <intent>
@@ -125,9 +128,9 @@ jobs:
 
               <application
                   android:allowBackup="true"
-                  android:icon="@drawable/ic_app_logo"
+                  android:icon="@drawable/ic_launcher_app"
                   android:label="Kabiraji Tantra Mantra"
-                  android:roundIcon="@drawable/ic_app_logo"
+                  android:roundIcon="@drawable/ic_launcher_app"
                   android:supportsRtl="true"
                   android:theme="@style/Theme.KabirajiPremium"
                   android:usesCleartextTraffic="true">
@@ -152,10 +155,11 @@ jobs:
           cat << 'EOF' > app/src/main/res/values/colors.xml
           <?xml version="1.0" encoding="utf-8"?>
           <resources>
-              <color name="royal_dark">#0B1120</color>
-              <color name="royal_surface">#162032</color>
+              <color name="royal_dark">#060913</color>
+              <color name="royal_surface">#0F172A</color>
               <color name="royal_gold">#D4AF37</color>
-              <color name="royal_gold_light">#F3E5AB</color>
+              <color name="royal_gold_light">#F5E6B3</color>
+              <color name="royal_emerald">#10B981</color>
               <color name="white">#FFFFFF</color>
               <color name="text_muted">#94A3B8</color>
           </resources>
@@ -170,26 +174,149 @@ jobs:
                   <item name="android:statusBarColor">@color/royal_surface</item>
                   <item name="android:navigationBarColor">@color/royal_surface</item>
               </style>
+
+              <style name="App.Custom.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+                  <item name="android:color">#2AD4AF37</item>
+              </style>
           </resources>
           EOF
 
-          cat << 'EOF' > app/src/main/res/drawable/ic_app_logo.xml
+          cat << 'EOF' > app/src/main/res/drawable/bg_splash_luxury.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android">
+              <gradient
+                  android:angle="135"
+                  android:startColor="#060913"
+                  android:centerColor="#111C33"
+                  android:endColor="#060913"
+                  android:type="linear" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_glow_circle.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android"
+              android:shape="oval">
+              <gradient
+                  android:type="radial"
+                  android:gradientRadius="95dp"
+                  android:startColor="#48D4AF37"
+                  android:endColor="#00060913" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_pill_gold.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android">
+              <solid android:color="#1AD4AF37" />
+              <stroke android:width="1dp" android:color="#66D4AF37" />
+              <corners android:radius="50dp" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/ic_launcher_app.xml
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="108dp"
+              android:height="108dp"
+              android:viewportWidth="108"
+              android:viewportHeight="108">
+              <!-- ফুল স্কয়ার লাক্সারি ব্যাকগ্রাউন্ড (যাতে কোনো ফোনে সাদা বর্ডার না আসে) -->
+              <path
+                  android:fillColor="#0B1120"
+                  android:pathData="M0,0 L108,0 L108,108 L0,108 Z" />
+              <!-- সেফ-জোন গোল্ডেন রিং -->
+              <path
+                  android:fillColor="#0F172A"
+                  android:strokeColor="#D4AF37"
+                  android:strokeWidth="2.2"
+                  android:pathData="M54,20 a34,34 0 1,0 0,68 a34,34 0 1,0 0,-68" />
+              <!-- ডায়মন্ড ক্রাউন স্টার -->
+              <path
+                  android:fillColor="#F5E6B3"
+                  android:pathData="M54,26 L55.8,29.2 L59,30.5 L55.8,31.8 L54,35 L52.2,31.8 L49,30.5 L52.2,29.2 Z" />
+              <!-- K মনোগ্রাম -->
+              <path
+                  android:fillColor="#00000000"
+                  android:strokeColor="#D4AF37"
+                  android:strokeWidth="3.5"
+                  android:strokeLineCap="round"
+                  android:strokeLineJoin="round"
+                  android:pathData="M31,44 L31,62 M41,44 L32,53 L41,62" />
+              <!-- T মনোগ্রাম -->
+              <path
+                  android:fillColor="#00000000"
+                  android:strokeColor="#F5E6B3"
+                  android:strokeWidth="3.5"
+                  android:strokeLineCap="round"
+                  android:strokeLineJoin="round"
+                  android:pathData="M47,44 L61,44 M54,44 L54,62" />
+              <!-- M মনোগ্রাম -->
+              <path
+                  android:fillColor="#00000000"
+                  android:strokeColor="#D4AF37"
+                  android:strokeWidth="3.5"
+                  android:strokeLineCap="round"
+                  android:strokeLineJoin="round"
+                  android:pathData="M67,62 L67,44 L72,54 L77,44 L77,62" />
+              <!-- নিচের গোল্ডেন লাইন -->
+              <path
+                  android:fillColor="#00000000"
+                  android:strokeColor="#D4AF37"
+                  android:strokeWidth="1.8"
+                  android:strokeLineCap="round"
+                  android:pathData="M38,69 L70,69" />
+          </vector>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/ic_ktm_badge.xml
           <vector xmlns:android="http://schemas.android.com/apk/res/android"
               android:width="108dp"
               android:height="108dp"
               android:viewportWidth="108"
               android:viewportHeight="108">
               <path
-                  android:fillColor="#162032"
+                  android:fillColor="#0B1120"
                   android:pathData="M54,4 a50,50 0 1,0 0,100 a50,50 0 1,0 0,-100" />
               <path
                   android:fillColor="#00000000"
                   android:strokeColor="#D4AF37"
-                  android:strokeWidth="3"
-                  android:pathData="M54,10 a44,44 0 1,0 0,88 a44,44 0 1,0 0,-88" />
+                  android:strokeWidth="2.8"
+                  android:pathData="M54,8 a46,46 0 1,0 0,92 a46,46 0 1,0 0,-92" />
               <path
-                  android:fillColor="#D4AF37"
-                  android:pathData="M54,24 L61,44 L82,44 L65,56 L71,76 L54,64 L37,76 L43,56 L26,44 L47,44 Z" />
+                  android:fillColor="#00000000"
+                  android:strokeColor="#66D4AF37"
+                  android:strokeWidth="1"
+                  android:pathData="M54,13 a41,41 0 1,0 0,82 a41,41 0 1,0 0,-82" />
+              <path
+                  android:fillColor="#F5E6B3"
+                  android:pathData="M54,18 L56.5,22.5 L61,24 L56.5,25.5 L54,30 L51.5,25.5 L47,24 L51.5,22.5 Z" />
+              <path
+                  android:fillColor="#00000000"
+                  android:strokeColor="#D4AF37"
+                  android:strokeWidth="4.5"
+                  android:strokeLineCap="round"
+                  android:strokeLineJoin="round"
+                  android:pathData="M24,40 L24,68 M37,40 L25,54 L37,68" />
+              <path
+                  android:fillColor="#00000000"
+                  android:strokeColor="#F5E6B3"
+                  android:strokeWidth="4.5"
+                  android:strokeLineCap="round"
+                  android:strokeLineJoin="round"
+                  android:pathData="M43,40 L59,40 M51,40 L51,68" />
+              <path
+                  android:fillColor="#00000000"
+                  android:strokeColor="#D4AF37"
+                  android:strokeWidth="4.5"
+                  android:strokeLineCap="round"
+                  android:strokeLineJoin="round"
+                  android:pathData="M65,68 L65,40 L74.5,56 L84,40 L84,68" />
+              <path
+                  android:fillColor="#00000000"
+                  android:strokeColor="#D4AF37"
+                  android:strokeWidth="2.2"
+                  android:strokeLineCap="round"
+                  android:pathData="M30,76 L78,76" />
           </vector>
           EOF
 
@@ -241,6 +368,18 @@ jobs:
           </vector>
           EOF
 
+          cat << 'EOF' > app/src/main/res/drawable/ic_refresh.xml
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="24dp"
+              android:height="24dp"
+              android:viewportWidth="24"
+              android:viewportHeight="24">
+              <path
+                  android:fillColor="#D4AF37"
+                  android:pathData="M17.65,6.35C16.2,4.9 14.21,4 12,4c-4.42,0 -7.99,3.58 -7.99,8s3.57,8 7.99,8c3.73,0 6.84,-2.55 7.73,-6h-2.08c-0.82,2.33 -3.04,4 -5.65,4 -3.31,0 -6,-2.69 -6,-6s2.69,-6 6,-6c1.66,0 3.14,0.69 4.22,1.78L13,11h7V4l-2.35,2.35z" />
+          </vector>
+          EOF
+
           cat << 'EOF' > app/src/main/res/menu/bottom_nav_menu.xml
           <?xml version="1.0" encoding="utf-8"?>
           <menu xmlns:android="http://schemas.android.com/apk/res/android">
@@ -268,7 +407,7 @@ jobs:
           <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
               android:layout_width="match_parent"
               android:layout_height="match_parent"
-              android:background="@color/royal_dark"
+              android:background="@drawable/bg_splash_luxury"
               android:padding="24dp">
 
               <LinearLayout
@@ -278,39 +417,80 @@ jobs:
                   android:gravity="center"
                   android:orientation="vertical">
 
-                  <ImageView
-                      android:id="@+id/splashLogo"
-                      android:layout_width="110dp"
-                      android:layout_height="110dp"
-                      android:src="@drawable/ic_app_logo"
-                      android:contentDescription="App Logo" />
+                  <FrameLayout
+                      android:layout_width="175dp"
+                      android:layout_height="175dp">
+
+                      <View
+                          android:layout_width="175dp"
+                          android:layout_height="175dp"
+                          android:background="@drawable/bg_glow_circle" />
+
+                      <ImageView
+                          android:id="@+id/splashLogo"
+                          android:layout_width="126dp"
+                          android:layout_height="126dp"
+                          android:layout_gravity="center"
+                          android:src="@drawable/ic_ktm_badge"
+                          android:contentDescription="KTM Logo" />
+                  </FrameLayout>
 
                   <TextView
                       android:layout_width="wrap_content"
                       android:layout_height="wrap_content"
-                      android:layout_marginTop="20dp"
+                      android:layout_marginTop="10dp"
+                      android:background="@drawable/bg_pill_gold"
+                      android:paddingStart="16dp"
+                      android:paddingTop="5dp"
+                      android:paddingEnd="16dp"
+                      android:paddingBottom="5dp"
+                      android:letterSpacing="0.12"
+                      android:text="★ OFFICIAL KTM APP ★"
+                      android:textColor="@color/royal_gold_light"
+                      android:textSize="11sp"
+                      android:textStyle="bold" />
+
+                  <TextView
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_marginTop="16dp"
                       android:letterSpacing="0.06"
                       android:text="KABIRAJI TANTRA MANTRA"
                       android:textColor="@color/royal_gold"
-                      android:textSize="20sp"
+                      android:textSize="21sp"
                       android:textStyle="bold" />
 
                   <TextView
                       android:layout_width="wrap_content"
                       android:layout_height="wrap_content"
                       android:layout_marginTop="6dp"
-                      android:text="ঐতিহ্যবাহী কিতাব ও বিশ্বস্ত সেবা"
-                      android:textColor="@color/royal_gold_light"
+                      android:text="প্রিমিয়াম কিতাব ও বিশ্বস্ত অনলাইন স্টোর"
+                      android:textColor="@color/text_muted"
                       android:textSize="13sp" />
               </LinearLayout>
 
-              <ProgressBar
-                  android:layout_width="32dp"
-                  android:layout_height="32dp"
+              <LinearLayout
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
                   android:layout_alignParentBottom="true"
                   android:layout_centerHorizontal="true"
-                  android:layout_marginBottom="40dp"
-                  android:indeterminateTint="@color/royal_gold" />
+                  android:layout_marginBottom="32dp"
+                  android:gravity="center"
+                  android:orientation="vertical">
+
+                  <ProgressBar
+                      android:layout_width="30dp"
+                      android:layout_height="30dp"
+                      android:indeterminateTint="@color/royal_gold" />
+
+                  <TextView
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_marginTop="10dp"
+                      android:text="লোড হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন..."
+                      android:textColor="@color/text_muted"
+                      android:textSize="11sp" />
+              </LinearLayout>
           </RelativeLayout>
           EOF
 
@@ -323,13 +503,60 @@ jobs:
               android:background="@color/royal_dark"
               android:orientation="vertical">
 
-              <com.google.android.material.appbar.MaterialToolbar
-                  android:id="@+id/toolbar"
+              <!-- প্রিমিয়াম ব্র্যান্ডেড হেডার -->
+              <LinearLayout
                   android:layout_width="match_parent"
-                  android:layout_height="56dp"
+                  android:layout_height="60dp"
                   android:background="@color/royal_surface"
-                  app:title="Kabiraji Tantra Mantra"
-                  app:titleTextColor="@color/royal_gold" />
+                  android:gravity="center_vertical"
+                  android:orientation="horizontal"
+                  android:paddingStart="16dp"
+                  android:paddingEnd="12dp">
+
+                  <ImageView
+                      android:layout_width="38dp"
+                      android:layout_height="38dp"
+                      android:src="@drawable/ic_ktm_badge"
+                      android:contentDescription="KTM Logo" />
+
+                  <LinearLayout
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_weight="1"
+                      android:layout_marginStart="12dp"
+                      android:orientation="vertical">
+
+                      <TextView
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:text="Kabiraji Tantra Mantra"
+                          android:textColor="@color/royal_gold"
+                          android:textSize="16sp"
+                          android:textStyle="bold" />
+
+                      <TextView
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:text="● KTM Official Store"
+                          android:textColor="@color/royal_emerald"
+                          android:textSize="11sp"
+                          android:textStyle="bold" />
+                  </LinearLayout>
+
+                  <ImageButton
+                      android:id="@+id/btnRefresh"
+                      android:layout_width="42dp"
+                      android:layout_height="42dp"
+                      android:background="?attr/selectableItemBackgroundBorderless"
+                      android:src="@drawable/ic_refresh"
+                      android:contentDescription="রিফ্রেশ" />
+              </LinearLayout>
+
+              <!-- সূক্ষ্ম গোল্ডেন বর্ডার লাইন -->
+              <View
+                  android:layout_width="match_parent"
+                  android:layout_height="1dp"
+                  android:background="#44D4AF37" />
 
               <com.google.android.material.progressindicator.LinearProgressIndicator
                   android:id="@+id/progressBar"
@@ -367,9 +594,16 @@ jobs:
                       android:padding="28dp"
                       android:visibility="gone">
 
+                      <ImageView
+                          android:layout_width="72dp"
+                          android:layout_height="72dp"
+                          android:src="@drawable/ic_ktm_badge"
+                          android:contentDescription="KTM" />
+
                       <TextView
                           android:layout_width="wrap_content"
                           android:layout_height="wrap_content"
+                          android:layout_marginTop="16dp"
                           android:text="ইন্টারনেট সংযোগ নেই!"
                           android:textColor="@color/royal_gold"
                           android:textSize="20sp"
@@ -396,11 +630,17 @@ jobs:
                   </LinearLayout>
               </FrameLayout>
 
+              <View
+                  android:layout_width="match_parent"
+                  android:layout_height="1dp"
+                  android:background="#44D4AF37" />
+
               <com.google.android.material.bottomnavigation.BottomNavigationView
                   android:id="@+id/bottomNav"
                   android:layout_width="match_parent"
                   android:layout_height="wrap_content"
                   android:background="@color/royal_surface"
+                  app:itemActiveIndicatorStyle="@style/App.Custom.Indicator"
                   app:itemIconTint="@color/royal_gold"
                   app:itemTextColor="@color/royal_gold_light"
                   app:labelVisibilityMode="labeled"
@@ -417,7 +657,6 @@ jobs:
           import android.os.Bundle
           import android.os.Handler
           import android.os.Looper
-          import android.view.animation.AlphaAnimation
           import android.widget.ImageView
           import androidx.appcompat.app.AppCompatActivity
 
@@ -428,13 +667,20 @@ jobs:
                   setContentView(R.layout.activity_splash)
 
                   val logo = findViewById<ImageView>(R.id.splashLogo)
-                  val fadeIn = AlphaAnimation(0.0f, 1.0f).apply { duration = 1000 }
-                  logo.startAnimation(fadeIn)
+                  logo.alpha = 0f
+                  logo.scaleX = 0.72f
+                  logo.scaleY = 0.72f
+                  logo.animate()
+                      .alpha(1f)
+                      .scaleX(1f)
+                      .scaleY(1f)
+                      .setDuration(900)
+                      .start()
 
                   Handler(Looper.getMainLooper()).postDelayed({
                       startActivity(Intent(this, MainActivity::class.java))
                       finish()
-                  }, 2000)
+                  }, 2200)
               }
           }
           EOF
@@ -443,6 +689,7 @@ jobs:
           package com.kabirajitantramantra.app
 
           import android.annotation.SuppressLint
+          import android.app.DownloadManager
           import android.content.Context
           import android.content.Intent
           import android.graphics.Bitmap
@@ -450,8 +697,10 @@ jobs:
           import android.net.NetworkCapabilities
           import android.net.Uri
           import android.os.Bundle
+          import android.os.Environment
           import android.view.View
           import android.webkit.CookieManager
+          import android.webkit.URLUtil
           import android.webkit.ValueCallback
           import android.webkit.WebChromeClient
           import android.webkit.WebResourceError
@@ -460,6 +709,7 @@ jobs:
           import android.webkit.WebView
           import android.webkit.WebViewClient
           import android.widget.EditText
+          import android.widget.ImageButton
           import android.widget.LinearLayout
           import android.widget.Toast
           import androidx.activity.OnBackPressedCallback
@@ -504,6 +754,7 @@ jobs:
                   noInternetLayout = findViewById(R.id.noInternetLayout)
                   bottomNav = findViewById(R.id.bottomNav)
                   val btnRetry = findViewById<MaterialButton>(R.id.btnRetry)
+                  val btnRefresh = findViewById<ImageButton>(R.id.btnRefresh)
 
                   setupWebView()
                   setupBottomNavigation()
@@ -511,12 +762,11 @@ jobs:
 
                   swipeRefresh.setColorSchemeColors(ContextCompat.getColor(this, R.color.royal_gold))
                   swipeRefresh.setOnRefreshListener {
-                      if (isNetworkAvailable()) {
-                          webView.reload()
-                      } else {
-                          swipeRefresh.isRefreshing = false
-                          showNoInternet(true)
-                      }
+                      refreshCurrentPage()
+                  }
+
+                  btnRefresh.setOnClickListener {
+                      refreshCurrentPage()
                   }
 
                   btnRetry.setOnClickListener {
@@ -524,6 +774,15 @@ jobs:
                   }
 
                   loadPage(homeUrl)
+              }
+
+              private fun refreshCurrentPage() {
+                  if (isNetworkAvailable()) {
+                      webView.reload()
+                  } else {
+                      swipeRefresh.isRefreshing = false
+                      showNoInternet(true)
+                  }
               }
 
               @SuppressLint("SetJavaScriptEnabled")
@@ -542,6 +801,26 @@ jobs:
                       loadWithOverviewMode = true
                       mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
                       cacheMode = WebSettings.LOAD_DEFAULT
+                  }
+
+                  webView.setDownloadListener { url, userAgent, contentDisposition, mimetype, _ ->
+                      try {
+                          val fileName = URLUtil.guessFileName(url, contentDisposition, mimetype)
+                          val request = DownloadManager.Request(Uri.parse(url)).apply {
+                              setMimeType(mimetype)
+                              addRequestHeader("cookie", CookieManager.getInstance().getCookie(url))
+                              addRequestHeader("User-Agent", userAgent)
+                              setDescription("ফাইল ডাউনলোড হচ্ছে...")
+                              setTitle(fileName)
+                              setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                              setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName)
+                          }
+                          val dm = getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+                          dm.enqueue(request)
+                          Toast.makeText(this, "ডাউনলোড শুরু হয়েছে...", Toast.LENGTH_SHORT).show()
+                      } catch (e: Exception) {
+                          startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                      }
                   }
 
                   webView.webViewClient = object : WebViewClient() {
@@ -632,8 +911,8 @@ jobs:
                           R.id.nav_share -> {
                               val shareIntent = Intent(Intent.ACTION_SEND).apply {
                                   type = "text/plain"
-                                  putExtra(Intent.EXTRA_SUBJECT, "Kabiraji Tantra Mantra")
-                                  putExtra(Intent.EXTRA_TEXT, "Kabiraji Tantra Mantra ওয়েবসাইট ভিজিট করুন: $homeUrl")
+                                  putExtra(Intent.EXTRA_SUBJECT, "Kabiraji Tantra Mantra - KTM")
+                                  putExtra(Intent.EXTRA_TEXT, "Kabiraji Tantra Mantra ভিজিট করুন: $homeUrl")
                               }
                               startActivity(Intent.createChooser(shareIntent, "শেয়ার করুন"))
                               false
